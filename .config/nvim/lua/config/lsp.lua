@@ -25,4 +25,14 @@ vim.lsp.config("clangd", {
     root_markers = { { "compile_commands.json", "compile_flags.txt", ".clangd" }, ".git", "Makefile" },
 })
 
-vim.lsp.enable({ "basedpyright", "clangd" })
+local html_capabilities = vim.lsp.protocol.make_client_capabilities()
+html_capabilities.textDocument.completion.completionItem.snippetSupport = true
+
+vim.lsp.config("html", {
+    cmd = { "vscode-html-language-server", "--stdio" },
+    filetypes = { "html" },
+    root_markers = { "package.json", ".git" },
+    capabilities = html_capabilities,
+})
+
+vim.lsp.enable({ "basedpyright", "clangd", "html" })
