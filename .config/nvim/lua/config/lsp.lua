@@ -13,26 +13,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
-vim.lsp.config("basedpyright", {
-    cmd = { "basedpyright-langserver", "--stdio" },
-    filetypes = { "python" },
-    root_markers = { "pyproject.toml", ".git" },
-})
-
+-- Use nvim-lspconfig defaults except for these overrides.
 vim.lsp.config("clangd", {
     cmd = { "clangd", "--background-index" },
-    filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
     root_markers = { { "compile_commands.json", "compile_flags.txt", ".clangd" }, ".git", "Makefile" },
 })
 
-local html_capabilities = vim.lsp.protocol.make_client_capabilities()
-html_capabilities.textDocument.completion.completionItem.snippetSupport = true
-
 vim.lsp.config("html", {
-    cmd = { "vscode-html-language-server", "--stdio" },
-    filetypes = { "html" },
-    root_markers = { "package.json", ".git" },
-    capabilities = html_capabilities,
+    capabilities = {
+        textDocument = { completion = { completionItem = { snippetSupport = true } } },
+    },
 })
 
 vim.lsp.enable({ "basedpyright", "clangd", "html" })
