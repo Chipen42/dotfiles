@@ -41,9 +41,8 @@ abbr -a up 'uv pip'
 abbr -a urp 'uv run python3'
 
 # list
-abbr -a s 'eza -l'
-abbr -a ss 'eza -al'
-abbr -a l 'eza'
+abbr -a l 'eza -l'
+abbr -a ll 'eza -al'
 
 # nvim
 abbr -a b 'nvim'
