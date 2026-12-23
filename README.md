@@ -54,7 +54,6 @@ All keys below are pressed **without the prefix** while in copy mode.
 
 | Keys | Action |
 | --- | --- |
-| `Alt+u` / `Alt+d` | Scroll up / down half a page; also enter copy mode from normal mode (passed through to Pi and Antigravity CLI instead when running in the pane) |
 | `h` / `j` / `k` / `l` | Move cursor left / down / up / right |
 | `Ctrl+a` / `Ctrl+e` | Start / end of line |
 | `H` / `M` / `L` | Move to roughly 15% / 50% / 85% of the visible pane |
@@ -221,7 +220,6 @@ Relevant files:
 
 ### Copy-mode helpers
 
-- `Alt+u` / `Alt+d` enter copy mode and scroll up / down half a page. In a pane running Pi or Antigravity CLI, tmux passes these keys through instead.
 - `H` / `M` / `L` move to 15% / 50% / 85% of the visible pane.
 - `[` / `]` move by paragraph, matching `{` / `}`.
 - `b` / `e` / `w` use Vim-style word boundaries, with `_` as punctuation and each Han character or Chinese punctuation mark as a separate unit. Numeric prefixes such as `3w` work too.

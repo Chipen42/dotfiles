@@ -1,10 +1,10 @@
 {
-  "tui.altScreen.halfPageUp": "alt+u",
-  "tui.altScreen.halfPageDown": "alt+d",
-  "tui.altScreen.lineUp": "alt+y",
-  "tui.altScreen.lineDown": "alt+e",
-  "tui.altScreen.previousPrompt": ["ctrl+shift+up", "alt+shift+u"],
-  "tui.altScreen.nextPrompt": ["ctrl+shift+down", "alt+shift+d"],
+  "tui.altScreen.previousPrompt": "ctrl+shift+up",
+  "tui.altScreen.nextPrompt": "ctrl+shift+down",
+  "tui.altScreen.halfPageUp": "alt+shift+u",
+  "tui.altScreen.halfPageDown": "alt+shift+d",
+  "tui.altScreen.lineUp": "alt+shift+y",
+  "tui.altScreen.lineDown": "alt+shift+e",
 
   "tui.editor.cursorUp": ["up", "ctrl+p"],
   "tui.editor.cursorDown": ["down", "ctrl+n"],
@@ -14,7 +14,9 @@
   "tui.editor.cursorLineEnd": ["end", "ctrl+end", "ctrl+e"],
   "tui.editor.deleteCharBackward": ["backspace", "ctrl+h"],
   "tui.editor.deleteCharForward": ["delete", "ctrl+d"],
+  "tui.editor.deleteWordForward": "alt+delete",
   "tui.editor.deleteToLineEnd": "ctrl+k",
+  "tui.editor.yankPop": [],
   "tui.input.newLine": ["shift+enter", "ctrl+j"],
 
   "tui.select.up": ["up", "ctrl+p"],
