@@ -10,7 +10,7 @@ Closing is deliberately separate: Neovim `q` closes a view/buffer as described b
 
 ## tmux shortcut cheat sheet
 
-Based on `.tmux.conf`. `Prefix` = `Ctrl+s`, followed by the next key within **500ms**. `Alt+…` shortcuts need no prefix; uppercase letters mean **Shift** is held.
+See [`.tmux.conf`](.tmux.conf). `Prefix` = `Ctrl+s`, followed by the next key within **500ms**. `Alt+…` shortcuts need no prefix; uppercase letters mean **Shift** is held. The custom pane sizing and copy-mode helpers require Python 3.
 
 ### Panes, windows, and sessions
 
@@ -20,9 +20,9 @@ Based on `.tmux.conf`. `Prefix` = `Ctrl+s`, followed by the next key within **50
 | Resize pane left / down / up / right by one cell | — | `Alt+H` / `Alt+J` / `Alt+K` / `Alt+L` |
 | Swap pane left / down / up / right | `H` / `J` / `K` / `L` | — |
 | Toggle pane zoom | `Ctrl+s` (i.e. press `Ctrl+s` twice) | — |
-| Current pane on the right (80% width), others equally stacked on the left | `Space` | `Alt+Space` |
-| Move the 1st / 2nd / 3rd left pane below the main pane (20% height) | `1` / `2` / `3` | — |
-| Equalize heights in the current column / widths in the current row | `4` / `5` | — |
+| Current pane on the right (60% width), other panes stacked on the left | `Space` | `Alt+Space` |
+| Equalize widths with left/right neighbors or heights with above/below neighbors | `1` / `2` | — |
+| Tile all panes | `=` | — |
 | Yank the whitespace-delimited WORD under the cursor (like Vim's `yiW`) | — | `Shift+Enter` |
 | Split top/bottom; new bottom pane gets 20% | `s` | `Alt+s` |
 | Split left/right | `v` | `Alt+v` |
@@ -31,8 +31,9 @@ Based on `.tmux.conf`. `Prefix` = `Ctrl+s`, followed by the next key within **50
 | Move pane to its own window | `b` | — |
 | Move pane into another window (prompt) | `m` | — |
 | New window | `t` | `Alt+t` |
-| Respawn current pane (clear history) | `c` | `Alt+c` |
+| Respawn current pane (clear history) | `c` | — |
 | Previous / next window | `p` / `n` | `Alt+p` / `Alt+n` |
+| Select window by number | — | `Alt+1`–`Alt+9` |
 | Toggle last window | `a` or `;` | `Alt+;` |
 | Window tree | `w` | `Alt+w` |
 | Close current window | `X` | — |
@@ -40,13 +41,9 @@ Based on `.tmux.conf`. `Prefix` = `Ctrl+s`, followed by the next key within **50
 | Session tree | `f` | — |
 | Rename session | `.` | — |
 | Enter copy mode | `Esc` or `Enter` | `Alt+[` |
-| Paste tmux buffer | `P` | — |
+| Paste tmux buffer | `P` | `Alt+]` |
 
-Splits and new windows start in the current Neovim file's directory when Neovim is in the foreground. Unnamed or special buffers, and shells outside Neovim, use the pane's working directory instead. This does not change Neovim's working directory. Pane focus stops at window edges. Closing panes/windows above does not ask for confirmation.
-
-`Space` works with any pane count that fits the window and no longer cycles layouts. `1–3` computes the same sidebar first unless the current pane already occupies the rightmost 80% width; in that case it uses the visible left-side order from top to bottom. The preview is not displayed. The selected pane gets the bottom 20% of the right column; an existing lower-right pane returns to the sidebar. With just two panes, the resulting top/bottom pair uses the full width. A missing selection or insufficient space leaves the layout unchanged. Focus stays on the original pane.
-
-`4` affects only adjacent panes with the same left edge and width; `5` requires the same top edge and height. Other panes are unchanged. For two top panes over one full-width bottom pane, `4` does nothing anywhere; `5` equalizes only the top pair. Prefix `6–9` is unbound; `0` still closes all other panes.
+Splits and new windows start in the foreground Neovim file's directory (or the directory open in Oil). Otherwise they inherit the pane's working directory. Pane focus stops at window edges. Closing panes or windows does not ask for confirmation.
 
 ### Copy mode: navigation and search
 
@@ -55,7 +52,8 @@ All keys below are pressed **without the prefix** while in copy mode.
 | Keys | Action |
 | --- | --- |
 | `h` / `j` / `k` / `l` | Move cursor left / down / up / right |
-| `Ctrl+a` / `Ctrl+e` | Start / end of line |
+| `0` / `$` | Start / end of line |
+| `Ctrl+e` | Scroll down one line |
 | `H` / `M` / `L` | Move to roughly 15% / 50% / 85% of the visible pane |
 | `b` / `e` / `w` | Previous word start / word end / next word start; counts such as `3w` work |
 | `[` / `]` | Previous / next paragraph |
@@ -94,7 +92,7 @@ Word objects split on punctuation (including `_`) and individual Han characters;
 
 ## Neovim shortcut cheat sheet
 
-Based on `.config/nvim/lua/config/keymaps.lua` and `.config/nvim/lua/plugins/`. `Leader` = `Space`; press leader sequences in Normal mode unless noted. `Meta` / `Alt` = Option in this Kitty setup. Unlike tmux shortcuts, these depend on the current Neovim mode.
+See [`keymaps.lua`](.config/nvim/lua/config/keymaps.lua) and the [plugin configs](.config/nvim/lua/plugins/). `Leader` = `Space`; press leader sequences in Normal mode unless noted. `Alt` is Option in this Kitty setup. Neovim uses an OSC 52 clipboard and [built-in LSP completion](.config/nvim/lua/config/lsp.lua) with `basedpyright`, `clangd`, and `html` when the corresponding servers are installed.
 
 ### Insert mode
 
@@ -102,13 +100,15 @@ Based on `.config/nvim/lua/config/keymaps.lua` and `.config/nvim/lua/plugins/`. 
 | --- | --- |
 | `Ctrl+p` / `Ctrl+n` | Move up / down |
 | `Ctrl+f` / `Ctrl+b` | Move right / left one character |
-| `Alt+f` / `Alt+b` | Move forward / backward one word without leaving Insert mode; these mappings do not apply in other modes |
+| `Alt+f` / `Alt+b` | Move forward / backward one word |
 | `Ctrl+a` / `Ctrl+e` | Move to line start / end |
 | `Ctrl+k` | Delete through end of line |
 | `Ctrl+j` | Insert newline |
 | `Ctrl+h` / `Ctrl+d` | Delete backward / forward |
 | `Ctrl+Space` | Leave Insert mode and begin Visual selection |
-| `Esc` | Return to Normal mode |
+| `Esc` | Return to Normal mode and save the current file if modified |
+
+The Emacs-style motion and editing keys also work on the command line, where `Ctrl+j` submits the command.
 
 ### Normal mode: files, windows, and buffers
 
@@ -123,7 +123,7 @@ Based on `.config/nvim/lua/config/keymaps.lua` and `.config/nvim/lua/plugins/`. 
 | `[B` / `]B` | First / last listed buffer; count selects Nth from that end |
 | `gb` or `gB` | Switch to alternate buffer |
 | `Space bd` | Delete current buffer |
-| `Esc` | Clear search highlighting |
+| `Esc` | Clear search highlighting and save the current file if modified |
 | `gq` | Record macro (original `q` function) |
 | `Ctrl+\` | Toggle floating terminal (also works in Terminal mode) |
 
@@ -131,9 +131,6 @@ Based on `.config/nvim/lua/config/keymaps.lua` and `.config/nvim/lua/plugins/`. 
 
 | Keys | Action |
 | --- | --- |
-| `gd` / `gD` | Go to definition / declaration via tags, falling back to native motions |
-| `g]` | List exact tag matches for symbol |
-| `g[` or `Ctrl+t` | Return to previous tag-stack position |
 | `[c` / `]c` | Previous / next Git hunk (native motions in diff mode) |
 | `Space gs` | Open Fugitive Git status |
 | `Space gp` | Preview current Git hunk |
@@ -152,11 +149,7 @@ Based on `.config/nvim/lua/config/keymaps.lua` and `.config/nvim/lua/plugins/`. 
 
 ## Vim
 
-`.vimrc` provides a plugin-free subset of the Neovim shortcuts above. Run `./.install.sh` to install it along with the other managed configs, then run `vim`.
-
-- Shared keys: Insert/command-line Emacs editing, `Space w`, smart `q`, macro recording on `gq`, buffer navigation, tags navigation, and Visual indentation/line movement.
-- `Esc` saves modified named files in Normal, Insert, and Visual modes and clears search highlighting.
-- `-` opens netrw instead of Oil. Neovim-only plugins, floating terminal, window picker, multicursor, and Git shortcuts are not included.
+[`.vimrc`](.vimrc) sets basic editing options and leaves Vim's default keybindings in place.
 
 ## Install / refresh
 
@@ -166,127 +159,15 @@ Run from the repo root:
 ./.install.sh
 ```
 
-GNU Stow links every repository path except those listed in
-`.stow-local-ignore` into `$HOME`. If it reports conflicts, move the
-conflicting entries aside and rerun.
+The script requires GNU Stow and links the repository's files into `$HOME`,
+skipping paths matched by [`.stow-local-ignore`](.stow-local-ignore). If Stow
+reports conflicts, move the conflicting entries aside and rerun.
 
 The installer links `~/.gitconfig.shared` but does not edit `~/.gitconfig`.
 To use the shared settings, add an `[include]` section with
 `path = ~/.gitconfig.shared` before your local overrides in `~/.gitconfig`.
 
-## Antigravity and OpenCode
+## fish
 
-Antigravity uses the shared skills through `~/.gemini/config/skills`. OpenCode
-uses `~/.config/opencode/opencode.jsonc` and the shared instructions through
-`~/.config/opencode/AGENTS.md`. Other files in those directories stay local.
-
-## Open paths in a chosen tmux pane
-
-`Shift+Enter` uses the same selection, cursor-path detection, source working directory, path search, and line/column handling as `Enter`. After resolving the path (and choosing among duplicate matches if needed), it displays pane numbers. Press a number to open the real file or directory in that pane; `Esc` cancels. It creates no window or pane and leaves the layout unchanged.
-
-An existing foreground Neovim in the chosen pane is reused. Otherwise, an interactive fish shell launches Neovim with your normal configuration, plugins, and keybindings. A busy foreground job receives `Ctrl+Z` so terminal applications can prepare their suspend/resume handlers, then resumes with `fg <PID>` when Neovim exits, including a startup failure. The destination leaves copy mode and any unfinished shell input is cancelled before launching the editor. Unsupported destinations produce an English `open-path: Cannot open in this pane: ...` message in the tmux status line.
-
-Path handling lives in `.config/tmux/open-path`; `.config/tmux/copy-mode-enter` handles opening inside the destination pane. The ordinary `Enter` behavior is unchanged.
-
-## tmux path jump
-
-Relevant files:
-
-- `.tmux.conf`
-- `.config/tmux/open-path`
-- `.config/tmux/copy-mode-git-show`
-- `.config/tmux/copy_mode_word.py`
-- `.config/nvim/lua/config/tmux.lua`
-
-### Usage
-
-1. Enter tmux copy mode with `Esc`, `Enter`, or mouse wheel scroll.
-2. Move the copy cursor onto a path, or select a path with `v` / mouse drag.
-3. Press `vip` to select the path without opening it, or `Enter` to open it in a full-window Neovim, reusing one in the current session when possible.
-4. Press `s` on a Git revision to run `git show` in a new window; leaving the command closes the window.
-5. Press `Esc` to cancel an active search or selection; press `q` to exit copy mode.
-
-### Behavior
-
-- Accepts `file`, `dir/file`, `file:12`, `file:12:3`, `file(12,3)`, and `file#L12`.
-- Resolves existing paths relative to the source pane's current directory.
-- If the direct path does not exist, searches from the Git root.
-- Ignores `.git`, `.cache`, and `node_modules` during fallback search.
-- If multiple matches exist, opens an `fzf` chooser in a tmux popup.
-- `Enter` reuses and switches to the only live Neovim pane that occupies an entire window in the current session.
-- Otherwise it creates a new tmux window.
-- Directories open through Oil when reusing an existing Neovim server.
-- Search status appears in tmux status-right.
-
-### Copy-mode helpers
-
-- `H` / `M` / `L` move to 15% / 50% / 85% of the visible pane.
-- `[` / `]` move by paragraph, matching `{` / `}`.
-- `b` / `e` / `w` use Vim-style word boundaries, with `_` as punctuation and each Han character or Chinese punctuation mark as a separate unit. Numeric prefixes such as `3w` work too.
-- `viw` selects the current word, punctuation unit, or whitespace run.
-- `vaw` includes trailing whitespace, or preceding whitespace when there is no trailing whitespace (excluding indentation).
-- `viW` selects a whitespace-delimited WORD: every non-blank character up to the next space or newline, regardless of punctuation.
-- `vi"` / `va"` select inside / around quotes, respecting backslash escapes. Single quotes and backticks work too.
-- `vi(` / `va)` select inside / around nested, multiline blocks. Either bracket in `()`, `[]`, `{}` or `<>` works; `b` / `B` alias parentheses / braces.
-- Text objects select forward and retain rectangle mode. `C-v` toggles rectangle selection with the cursor on the right edge; `j` / `k` keep its columns across short lines and wide Chinese characters.
-- `y` copies an active visual selection. Without one, Vim-style yanks such as `yy`, `yiw`, `yiW`, `yi(`, `ya(`, and their quote/bracket variants copy without leaving copy mode, then return the cursor to the first copied character. `p` pastes and `q` cancels copy mode. `Shift+Enter` also copies the WORD under the cursor.
-- Layout changes (prefix `Space`, pane resizing, or terminal resizing) refresh every resized copy-mode pane, focused or not, after **300ms** without another layout change. Tracking uses hidden environment variables to avoid global redraws; stale timers do not start workers.
-- `.config/tmux/refresh_copy_mode.py` records the cursor's x/y and the frozen page's absolute history row **at refresh time**, exits and re-enters copy mode, then restores that row without switching focus. With history retained, appended output does not move the page. Positions are clamped when necessary. It does not match text, preserve selections, or restore a pre-resize content anchor. Output arriving after this one-shot refresh remains frozen.
-
-These helpers require Python 3 and tmux with `capture-pane -M` support (tested on 3.6a and 3.6b).
-Run their tests with `python3 -m unittest discover -s .config/tmux/tests -v`.
-
-## tmux basics
-
-- Prefix is `C-s` instead of `C-b`; it expires after 500ms. Press `C-s` twice within that window to toggle pane zoom.
-- Pane movement: prefix `h/j/k/l`.
-- Pane resize: `Alt+H/J/K/L`.
-- Split with cwd inherited: prefix `s` top/bottom, prefix `v` left/right.
-- New window with cwd inherited: prefix `t`; prefix `c` restarts the current pane.
-- Pane layouts: prefix `Space` focuses a wide right pane for any pane count; `1–3` chooses a lower-right companion; `4/5` equalizes only the current column/row.
-- Window/session navigation: prefix `;` or prefix `a` toggles the last window, prefix `A` last session, prefix `w` window tree, prefix `f` session tree.
-
-## Neovim basics
-
-Relevant files:
-
-- `.config/nvim/init.lua`
-- `.config/nvim/lua/config/options.lua`
-- `.config/nvim/lua/config/keymaps.lua`
-- `.config/nvim/lua/config/tmux.lua`
-- `.config/nvim/lua/plugins/*.lua`
-
-Core behavior:
-
-- Leader is Space.
-- Uses `lazy.nvim`.
-- Uses tags and ripgrep for navigation rather than an LSP-heavy workflow.
-- Publishes the current file's directory to tmux (`@nvim_file_dir`) so new splits and windows inherit it.
-- Clipboard uses OSC52.
-- Oil is the default file explorer; open parent directory with `-`.
-- Toggle floating terminal with `C-\`.
-
-Useful keymaps:
-
-- Insert- and command-line-mode Emacs motions: `C-p/C-n/C-f/C-b/C-a/C-e`, `Alt+f/Alt+b` for forward/backward word movement, plus `C-k`, `C-j`, `C-h`, `C-d`. `C-Space` starts visual selection in Insert mode only.
-- Window controls: native `Ctrl+w` commands; `Space m` repositions a window.
-- Save all: `<leader>w`.
-- Smart close: `q` saves when needed, then closes the window, buffer, or Neovim depending on context.
-- Macro recording moved to `gq`.
-- Buffer navigation: `[b`, `]b`, `[B`, `]B`, `gb` / `gB`, `<leader>bd`.
-- Tags navigation: `gd`, `gD`, `g]`, `g[`, native `C-t`.
-- Git: `[c` / `]c` previous/next changed hunk; `<leader>gs` Fugitive status; `<leader>gp` preview hunk; `<leader>gb` blame; `<leader>gd` diff current file.
-- Multicursor: `C-n` selects next occurrence.
-
-## Hammerspoon
-
-`.hammerspoon/init.lua` clamps movement and drag events to one macOS coordinate point inside each screen's left edge, preserving vertical movement and leaving click events untouched. It uses no polling timer or cursor warping. On Retina displays, a coordinate point can span multiple physical pixels. Direct cursor repositioning by other apps is not intercepted; this is not a system-level confinement guarantee.
-
-Enable Hammerspoon in **System Settings → Privacy & Security → Accessibility**, then restart Hammerspoon or choose **Reload Config**. Hammerspoon must remain running. Downloaded Spoons and runtime files are not tracked.
-
-## Other useful config
-
-- fish sets `EDITOR` and `VISUAL` to `nvim`.
-- fish abbreviations include `b -> nvim`; bare `b` or `nvim` opens the current directory. Other abbreviations include `cd -> z`, `find -> fd`, `s/ss/l -> eza`, and common git shortcuts.
-- `nnn` uses `.config/nnn/opener` so editable files stay in terminal Neovim, images preview with `chafa`, and videos do not accidentally open externally.
-- Karabiner, Emacs, Pi/OMP/Antigravity/Codex/Claude agent configs are tracked too, but they are secondary to the tmux + Neovim workflow.
+[fish config](.config/fish/config.fish) sets `EDITOR` and `VISUAL` to `nvim`.
+Entering `b` or `nvim` with no arguments opens the current directory in Neovim.
