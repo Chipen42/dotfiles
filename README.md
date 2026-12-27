@@ -136,7 +136,10 @@ The Emacs-style motion and editing keys also work on the command line, where `Ct
 | `Space gp` | Preview current Git hunk |
 | `Space gb` | Show full blame for current line |
 | `Space gd` | Diff current file against HEAD |
-| `Ctrl+n` | Select next occurrence with multicursor (also works in Visual mode) |
+| `Q` | Toggle a native cursor at the current position; in Visual mode, add one per selected line (Neovim 0.13+) |
+| `zq*` | Add cursors at all matches of the word under the cursor |
+| `Ctrl+l` | Clear extra cursors |
+| `gQ` | Restore the previous cursors |
 
 ### Visual and Terminal modes
 

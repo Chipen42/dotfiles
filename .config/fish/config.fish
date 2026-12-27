@@ -256,7 +256,7 @@ function mihomo-tun --description 'Toggle Mihomo TUN mode and restart the user s
 end
 
 # pi
-abbr -a pi "http_proxy=http://127.0.0.1:$proxy_port https_proxy=http://127.0.0.1:$proxy_port pi"
+abbr -a pi "proxy_port=127.0.0.1:$proxy_port http_proxy=http://\$proxy_port https_proxy=http://\$proxy_port 'pi'"
 
 # proxy
-abbr -a xy "http_proxy=http://127.0.0.1:$proxy_port https_proxy=http://127.0.0.1:$proxy_port"
+abbr -a xy "proxy_port=127.0.0.1:$proxy_port http_proxy=http://\$proxy_port https_proxy=http://\$proxy_port"
