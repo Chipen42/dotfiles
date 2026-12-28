@@ -4,7 +4,7 @@
 -- Load core config
 require("config.options")
 require("config.keymaps")
-require("config.tmux")
+require("config.kitty")
 
 -- Bootstrap lazy.nvim and load plugin specs
 require("config.lazy-setup")
