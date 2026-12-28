@@ -6,7 +6,11 @@ local scrolled, x, y, rows = (vim.env.KITTY_PIPE_DATA or ""):match("^(%d+):(%d+)
 
 vim.o.laststatus = 0
 vim.o.cmdheight = 0
+
+-- fix clipboard can't bring out bug
+vim.g.clipboard = "osc52"
 vim.o.clipboard = "unnamedplus"
+
 vim.o.virtualedit = "all"
 vim.keymap.set("n", "q", "<Cmd>qa!<CR>", { buffer = buf })
 api.nvim_open_term(buf)
