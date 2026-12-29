@@ -70,7 +70,7 @@ abbr -a rmf 'rm -rf'
 abbr -a cp 'cp -r'
 
 # rg
-abbr -a r 'rg --vimgrep'
+abbr -a r 'rg'
 
 # git
 abbr -a g 'git'
