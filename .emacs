@@ -76,6 +76,21 @@
   :pin gnu
   :hook (prog-mode . company-mode))
 
+;;; multiple cursors ----------------------------------------------------------
+(use-package multiple-cursors
+  :init
+  (with-eval-after-load 'multiple-cursors-core
+    ;; Override the plugin's saved answer for C-w.
+    (mc/load-lists)
+    (setq mc/cmds-to-run-once (remq 'kill-region mc/cmds-to-run-once))
+    (add-to-list 'mc/cmds-to-run-for-all 'kill-region))
+  :bind (("C-S-c C-S-c" . mc/edit-lines)
+         ("C->" . mc/mark-next-like-this)
+         ("C-<" . mc/mark-previous-like-this)
+         ("C-c C-<" . mc/mark-all-like-this)
+         ("C-\"" . mc/skip-to-next-like-this)
+         ("C-:" . mc/skip-to-previous-like-this)))
+
 ;;; dired ---------------------------------------------------------------------
 (setq dired-dwim-target t
       dired-listing-switches "-alh")
