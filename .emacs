@@ -104,9 +104,9 @@
 
 (setq-default make-backup-files nil)
 
-;; 自动保存到原文件。
+;; automantically saving
 (auto-save-visited-mode 1)
 (setq auto-save-visited-interval 3)
 
-;; 文件被外部修改时自动刷新。
+;; autoantically refresh
 (global-auto-revert-mode 1)
