@@ -98,6 +98,7 @@
 ;;; magit ---------------------------------------------------------------------
 (use-package magit
   :pin nongnu
+  :hook (magit-mode . (lambda () (display-line-numbers-mode -1)))
   :bind ("C-c m s" . magit-status))
 
 ;;; file refresh / autosave ---------------------------------------------------
