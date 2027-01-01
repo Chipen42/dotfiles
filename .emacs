@@ -47,6 +47,7 @@
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
 (tool-bar-mode 0)
+(scroll-bar-mode -1)
 
 ;; scale settings
 (setq-default indent-tabs-mode nil)
